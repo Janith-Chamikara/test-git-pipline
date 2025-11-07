@@ -5,10 +5,10 @@
 
   tasks:
    - name: Echo Devops
-     ansible.builtin.shell: echo "Devops"
+     ansible.builtin.shell: echo "Devops session Nov 7"
      register: echo_result
 
-   - name: Display the uptime
+   - name: Display the echo text
      ansible.builtin.debug:
      msg: "Uptime: {{ echo_result.stdout }}"
 

@@ -1,0 +1,13 @@
+---
+- name: Check server uptime
+  hosts: localhost
+  gather_facts: false # We don't need all facts for this simple task
+
+  tasks:
+    - name: Run the uptime command
+      ansible.builtin.command: uptime
+      register: uptime_result # Saves the output into a variable
+
+    - name: Display the uptime
+      ansible.builtin.debug:
+        msg: "Uptime: {{ uptime_result.stdout }}"
